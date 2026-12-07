@@ -1,0 +1,36 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.nnk.plugins.modulegen</id>
+    <name>NNKs Module Generator</name>
+    <vendor>NNK</vendor>
+    <description><![CDATA[Creates nested Gradle feature modules (api, impl and others) from the Project view.]]></description>
+    <!--<idea-version since-build="213.7172.25"/>-->
+    <!--<change-notes><![CDATA[
+        <h2>New Features</h2>
+        <ul>
+            <li>Feature 1</li>
+            <li>Feature 2</li>
+        </ul>
+        <h2>Bug Fixes</h2>
+        <ul>
+            <li>Fixed issue 1</li>
+            <li>Fixed issue 2</li>
+        </ul>
+    ]]></change-notes>-->
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.gradle</depends>
+
+    <resource-bundle>messages.MyBundle</resource-bundle>
+
+    <actions>
+        <group id="com.nnk.plugins.modulegen.Modules" popup="true">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+
+            <action id="com.nnk.plugins.modulegen.FeatureModule"
+                    class="com.nnk.plugins.modulegen.action.FeatureModuleAction"/>
+            <action id="com.nnk.plugins.modulegen.OtherModule"
+                    class="com.nnk.plugins.modulegen.action.OtherModuleAction"/>
+        </group>
+    </actions>
+</idea-plugin>
